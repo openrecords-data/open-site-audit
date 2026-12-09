@@ -64,7 +64,7 @@ Grades: A is 90 or more, B 80+, C 70+, D 60+ and F below 60.
 You need Node.js 22 or newer.
 
 ```bash
-git clone <this repository> open-site-audit
+git clone https://github.com/openrecords-data/open-site-audit.git
 cd open-site-audit
 npm install --omit=optional     # skip the Apify SDK, which you don't need locally
 node bin/open-site-audit.js https://example.com/ --max-pages 20
