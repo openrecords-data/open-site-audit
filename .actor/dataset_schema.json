@@ -1,0 +1,206 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "description": "The page URL as given or found",
+                "nullable": false,
+                "example": "https://crawlee.dev/"
+            },
+            "finalUrl": {
+                "type": "string",
+                "description": "The URL after redirects",
+                "nullable": true,
+                "example": "https://crawlee.dev/"
+            },
+            "status": {
+                "type": "string",
+                "description": "ok = fully audited (the only charged status); failed, blocked-by-robots, not-html and invalid-url are free",
+                "nullable": false,
+                "example": "ok"
+            },
+            "error": {
+                "type": "string",
+                "description": "Why the page could not be audited",
+                "nullable": true,
+                "example": null
+            },
+            "statusCode": {
+                "type": "integer",
+                "description": "HTTP status of the final response",
+                "nullable": true,
+                "example": 200
+            },
+            "score": {
+                "type": "integer",
+                "description": "0-100, weighted over all scored checks",
+                "nullable": true,
+                "example": 86
+            },
+            "grade": {
+                "type": "string",
+                "description": "A (90+), B (80+), C (70+), D (60+), F",
+                "nullable": true,
+                "example": "B"
+            },
+            "seoScore": {
+                "type": "integer",
+                "description": "0-100 over the SEO checks",
+                "nullable": true,
+                "example": 88
+            },
+            "aiReadinessScore": {
+                "type": "integer",
+                "description": "0-100 over the AI-search checks",
+                "nullable": true,
+                "example": 80
+            },
+            "fixes": {
+                "type": "array",
+                "description": "Plain-English fixes, most important first",
+                "nullable": false,
+                "example": [
+                    "Add a meta description."
+                ]
+            },
+            "checks": {
+                "type": "array",
+                "description": "Every check: id, name, category, status (pass/warn/fail/info/na), message, fix",
+                "nullable": false,
+                "example": []
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "status",
+                    "score",
+                    "grade",
+                    "seoScore",
+                    "aiReadinessScore",
+                    "failedChecks",
+                    "warningChecks",
+                    "fixes",
+                    "title",
+                    "metaDescription",
+                    "h1",
+                    "canonical",
+                    "indexable",
+                    "wordCount",
+                    "readableWithoutJs",
+                    "structuredDataTypes",
+                    "brokenLinksCount",
+                    "aiSearchCrawlersBlocked",
+                    "inSitemap",
+                    "responseTimeMs",
+                    "statusCode",
+                    "error"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": {
+                        "label": "Page URL",
+                        "format": "link"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "score": {
+                        "label": "Score",
+                        "format": "number"
+                    },
+                    "grade": {
+                        "label": "Grade",
+                        "format": "text"
+                    },
+                    "seoScore": {
+                        "label": "SEO score",
+                        "format": "number"
+                    },
+                    "aiReadinessScore": {
+                        "label": "AI readiness",
+                        "format": "number"
+                    },
+                    "failedChecks": {
+                        "label": "Failed checks",
+                        "format": "number"
+                    },
+                    "warningChecks": {
+                        "label": "Warnings",
+                        "format": "number"
+                    },
+                    "fixes": {
+                        "label": "Fixes (most important first)",
+                        "format": "array"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "metaDescription": {
+                        "label": "Meta description",
+                        "format": "text"
+                    },
+                    "h1": {
+                        "label": "H1",
+                        "format": "text"
+                    },
+                    "canonical": {
+                        "label": "Canonical",
+                        "format": "link"
+                    },
+                    "indexable": {
+                        "label": "Indexable",
+                        "format": "boolean"
+                    },
+                    "wordCount": {
+                        "label": "Words in HTML",
+                        "format": "number"
+                    },
+                    "readableWithoutJs": {
+                        "label": "Readable without JS",
+                        "format": "boolean"
+                    },
+                    "structuredDataTypes": {
+                        "label": "Structured data",
+                        "format": "array"
+                    },
+                    "brokenLinksCount": {
+                        "label": "Broken links",
+                        "format": "number"
+                    },
+                    "aiSearchCrawlersBlocked": {
+                        "label": "AI search crawlers blocked",
+                        "format": "array"
+                    },
+                    "inSitemap": {
+                        "label": "In sitemap",
+                        "format": "boolean"
+                    },
+                    "responseTimeMs": {
+                        "label": "Response ms",
+                        "format": "number"
+                    },
+                    "statusCode": {
+                        "label": "HTTP status",
+                        "format": "number"
+                    },
+                    "error": {
+                        "label": "Error",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

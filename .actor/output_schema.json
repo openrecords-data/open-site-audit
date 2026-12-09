@@ -1,0 +1,25 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Site audit results",
+    "description": "One row per page in the default dataset, plus site summaries and run counts in the key-value store.",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Page results",
+            "description": "Score, grade and top fixes for every page.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "siteSummary": {
+            "type": "string",
+            "title": "Site summary",
+            "description": "Per website: average scores, AI crawler rules from robots.txt, llms.txt, sitemap, duplicate titles and site-wide fixes.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SITE_SUMMARY"
+        },
+        "runSummary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Counts for this run: audited, failed, skipped by robots.txt.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

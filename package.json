@@ -1,0 +1,48 @@
+{
+  "name": "open-site-audit",
+  "version": "0.1.0",
+  "description": "Bulk SEO and AI-search readiness audit for any website: about 30 checks per page (titles, canonicals, structured data, broken links, mixed content, robots.txt rules for AI crawlers, llms.txt, no-JavaScript readability) with a score and plain-English fixes.",
+  "type": "module",
+  "main": "src/lib/index.js",
+  "exports": {
+    ".": "./src/lib/index.js"
+  },
+  "bin": {
+    "open-site-audit": "bin/open-site-audit.js"
+  },
+  "files": [
+    "src/lib",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/main.js",
+    "audit": "node bin/open-site-audit.js",
+    "test": "node --test test/unit.test.js test/audit.e2e.test.js"
+  },
+  "keywords": [
+    "seo",
+    "seo-audit",
+    "site-audit",
+    "geo",
+    "generative-engine-optimization",
+    "ai-search",
+    "llms-txt",
+    "robots-txt",
+    "gptbot",
+    "broken-links",
+    "structured-data",
+    "apify"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  },
+  "optionalDependencies": {
+    "apify": "^4.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "actorSpecification": 1,
+    "name": "seo-ai-site-audit",
+    "title": "SEO & AI Search Readiness Site Audit",
+    "description": "Audit a whole site for SEO and AI-search readiness: 34 checks per page (titles, canonicals, schema, broken links, JS-free text, robots.txt for GPTBot, ClaudeBot, PerplexityBot, llms.txt, sitemap). Scored rows with plain-English fixes.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "categories": [
+        "SEO_TOOLS",
+        "AI",
+        "DEVELOPER_TOOLS"
+    ]
+}

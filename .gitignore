@@ -1,0 +1,9 @@
+node_modules
+storage
+.DS_Store
+*.log
+.env
+apify_storage
+PRICING.md
+PUBLISH.md
+samples/

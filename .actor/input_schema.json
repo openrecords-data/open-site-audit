@@ -1,0 +1,70 @@
+{
+    "title": "SEO & AI Search Readiness Site Audit",
+    "description": "Give a start URL to crawl a site, a sitemap, or a list of pages. Each page gets about 30 SEO and AI-search checks, a 0-100 score and a list of fixes in plain English. Site-wide results (AI crawler rules, llms.txt, sitemap, duplicate titles) are saved as SITE_SUMMARY.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrl": {
+            "title": "Start URL (crawl the site)",
+            "type": "string",
+            "description": "The tool starts here and follows links on the same site until it reaches the page limit. Leave empty if you give a sitemap or a URL list instead.",
+            "editor": "textfield",
+            "prefill": "https://crawlee.dev/"
+        },
+        "sitemapUrl": {
+            "title": "Sitemap URL",
+            "type": "string",
+            "description": "Audit the pages listed in a sitemap.xml (sitemap indexes and .xml.gz files work). Optional.",
+            "editor": "textfield"
+        },
+        "urls": {
+            "title": "Page URLs",
+            "type": "array",
+            "description": "Specific pages to audit, one per line. These can be on different websites. Optional.",
+            "editor": "stringList"
+        },
+        "maxPages": {
+            "title": "Maximum pages",
+            "type": "integer",
+            "description": "Stop after this many pages in total. You pay only for pages that were fully audited.",
+            "default": 50,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "checkLinks": {
+            "title": "Check for broken links",
+            "type": "boolean",
+            "description": "Request every link on each page (once per run) to find broken ones. Turn off for a faster audit.",
+            "default": true
+        },
+        "checkExternalLinks": {
+            "title": "Also check links to other websites",
+            "type": "boolean",
+            "description": "When off, only links to your own site are checked.",
+            "default": true
+        },
+        "maxLinksPerPage": {
+            "title": "Maximum links checked per page",
+            "type": "integer",
+            "description": "Links to your own site are checked first.",
+            "default": 100,
+            "minimum": 0,
+            "maximum": 1000
+        },
+        "maxConcurrency": {
+            "title": "Pages at the same time",
+            "type": "integer",
+            "description": "How many pages are audited in parallel. Requests to any one website are always spaced at least 250 ms apart, and a robots.txt Crawl-delay is respected (up to 10 seconds).",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 10
+        },
+        "crawlQueryStrings": {
+            "title": "Crawl URLs with query strings",
+            "type": "boolean",
+            "description": "When crawling, also follow links like /shop?page=2. Off by default, because filters and sorting can create endless duplicate pages.",
+            "default": false
+        }
+    }
+}
