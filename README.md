@@ -2,8 +2,10 @@
 
 Audit a whole website for **classic SEO** and **AI-search readiness** in one pass. Give it a start URL, a sitemap or a list of pages. You get back **one row per page** with a 0 to 100 score, a letter grade and **plain-English fixes**, plus a **site summary** that covers robots.txt rules for AI crawlers, llms.txt and sitemap health.
 
+![Terminal output of open-site-audit run on crawlee.dev: one score and grade per page, then a site summary and the top fixes](https://raw.githubusercontent.com/openrecords-data/open-site-audit/main/docs/sample-output.png)
+
 - **Free and open source (MIT).** Run it on your own computer as a CLI or a Node.js library. No account, no API key.
-- **Hosted version on Apify:** [apify.com/openrecords-data/seo-ai-site-audit](https://apify.com/openrecords-data/seo-ai-site-audit). It adds scheduling, an API, webhooks, exports to CSV, Excel or JSON, and integrations, with nothing to install. You pay per page audited.
+- **Hosted version on Apify:** [apify.com/openrecords-data/seo-ai-site-audit](https://apify.com/openrecords-data/seo-ai-site-audit). It runs the same code in the cloud, so there is nothing to install. It adds scheduling, an API, webhooks, exports to CSV, Excel or JSON, and integrations. You pay per page audited: $0.008 per page, and pages that fail, are blocked by robots.txt or are not HTML are free.
 
 ## What it checks (34 checks per page)
 
@@ -154,6 +156,32 @@ Input fields: `startUrl`, `sitemapUrl`, `urls`, `maxPages`, `checkLinks`, `check
 - It reads raw HTML and does not run JavaScript. That's on purpose: most AI crawlers don't run JavaScript either, so `readable-without-js` shows what they see.
 - Firewalls and CDN bot protection can block any non-browser client. Those pages are reported as failed with the reason, and they are free on Apify.
 - Scores are a guide to fixes, not a ranking prediction.
+
+## FAQ
+
+**Does it follow robots.txt?**
+Yes, always. Pages that robots.txt blocks are not fetched, and they are not charged.
+
+**Does it run JavaScript?**
+No. It reads the raw HTML, which is what most AI crawlers see. The `readable-without-js` check tells you if a page's text only shows up after scripts run.
+
+**What does it cost?**
+$0.008 per page audited, plus a start fee of $0.00005 per run. Pages that fail to load, are blocked by robots.txt or are not HTML are free, and so is the site summary.
+
+**Can I use it for free?**
+Yes. The same code is open source (MIT) on [GitHub](https://github.com/openrecords-data/open-site-audit). Run it on your own computer with Node.js. The Apify version adds scheduling, an API, exports and no setup.
+
+**How many pages does it check?**
+As many as **Maximum pages** allows (50 by default). Start from a URL, a sitemap or a list of pages.
+
+## More tools from OpenRecords Data
+
+- [Bulk PageSpeed & Core Web Vitals Checker](https://apify.com/openrecords-data/bulk-pagespeed-checker): Google PageSpeed Insights and Chrome UX Report on a list of URLs or a sitemap, mobile and desktop.
+- [Company Jobs Feed](https://apify.com/openrecords-data/company-jobs-feed): Open jobs read straight from company career boards (Greenhouse, Lever, Ashby and more).
+- [Remote Jobs Feed](https://apify.com/openrecords-data/remote-jobs-feed): Remote jobs from open job feeds, duplicates merged, with an only-new mode for daily runs.
+- [SEC Form D Funding Radar](https://apify.com/openrecords-data/sec-form-d-funding-radar): Companies that just filed an SEC Form D to raise private money.
+
+All tools: [apify.com/openrecords-data](https://apify.com/openrecords-data)
 
 ## Development
 
