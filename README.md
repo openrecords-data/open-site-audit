@@ -7,6 +7,12 @@ Audit a whole website for **classic SEO** and **AI-search readiness** in one pas
 - **Free and open source (MIT).** Run it on your own computer as a CLI or a Node.js library. No account, no API key.
 - **Hosted version on Apify:** [apify.com/openrecords-data/seo-ai-site-audit](https://apify.com/openrecords-data/seo-ai-site-audit). It runs the same code in the cloud, so there is nothing to install. It adds scheduling, an API, webhooks, exports to CSV, Excel or JSON, and integrations. You pay per page audited: $0.008 per page, and pages that fail, are blocked by robots.txt or are not HTML are free.
 
+## Who uses this
+
+- **Site owners** checking whether AI search crawlers such as GPTBot, ClaudeBot and PerplexityBot can read their pages, and whether llms.txt is in place.
+- **SEO freelancers and agencies** auditing client sites in bulk and handing over a scored list of fixes.
+- **Developers** adding a site check to CI, or running the free CLI on their own computer before deploying.
+
 ## What it checks (34 checks per page)
 
 Scored checks have weights (1 to 3). A check passes for full points, a warning gets half and a failure gets none. Checks with weight 0 are reported as information and don't change the score. The **SEO score** and the **AI readiness score** are worked out the same way, each using only its own checks.
